@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macテンキーをショートカットデバイス化｜設定まとめ</title>
+<style>
+:root {
+  --bg:#f4f6f8; --card:#ffffff; --ink:#18212b; --muted:#66717d;
+  --line:#dfe5eb; --accent:#3666d6; --accent2:#eef3ff; --dark:#10151c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 56px}
+.hero{background:linear-gradient(135deg,#111827,#243b68);color:#fff;border-radius:24px;padding:34px;box-shadow:0 18px 50px rgba(16,24,40,.16)}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.78;margin-bottom:8px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.2;margin:0 0 14px}
+.hero p{margin:0;max-width:780px;color:#e9eef7}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 28px rgba(20,30,50,.06)}
+.photo{display:flex;align-items:center;justify-content:center;background:#fff;min-height:480px}
+.photo img{max-width:100%;max-height:520px;object-fit:contain;border-radius:12px}
+h2{font-size:22px;margin:0 0 14px}
+h3{font-size:17px;margin:22px 0 8px}
+.badge{display:inline-block;background:var(--accent2);color:#244b9e;border:1px solid #d5e0ff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.product{font-size:20px;font-weight:800;line-height:1.45;margin:8px 0 12px}
+.meta{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:14px}
+.meta div:nth-child(odd){color:var(--muted)}
+.result{margin-top:22px;background:#f8fbff;border:1px solid #dbe8ff;border-radius:20px;padding:22px}
+.result strong{color:#214b9d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f7f9fb;font-weight:700}
+.key{display:inline-block;min-width:34px;text-align:center;padding:2px 8px;border:1px solid #cfd7e1;border-bottom-width:3px;border-radius:7px;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+.arrow{font-size:17px;font-weight:800}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.steps{counter-reset:step;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:step;position:relative;padding:0 0 18px 44px}
+.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:white;display:grid;place-items:center;font-weight:800;font-size:13px}
+.codehint{background:var(--dark);color:#eef4ff;border-radius:14px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;overflow:auto}
+.footer{margin-top:22px;color:var(--muted);font-size:12px;text-align:center}
+.portfolio-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:7px 14px;border-radius:999px;background:#fff;color:var(--accent);border:1px solid var(--line);text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 4px 16px rgba(20,30,50,.06)}
+.portfolio-back:hover{background:var(--accent2)}
+@media(max-width:760px){.grid,.two{grid-template-columns:1fr}.photo{min-height:auto}.meta{grid-template-columns:100px 1fr}.hero{padding:26px}}
+</style>
+<style>
+:root{--bg:#f1fbff;--ink:#173c51;--muted:#466477;--accent:#10658a;--accent2:#d9f5ff;--line:#c4e7f0}
+body{background:#fff}
+.wrap .hero{background:white;color:#293947;box-shadow:none;border-radius:0;padding:18px 0 26px;border-bottom:1px solid #e4e8eb}
+.hero p{color:#495766}
+.hero .kicker{color:#61717e;opacity:1;text-transform:none;letter-spacing:.035em;font-size:13px}
+h1{font-size:clamp(21px,3vw,30px);font-weight:600;line-height:1.5}
+.hero nav{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px}
+.hero a{color:#354653;text-decoration:none;padding:6px 0;border-bottom:2px solid #acd6e6;font-size:15px;font-weight:600}
+.hero a:last-child{border-color:#ebd68c}
+.hero a:hover{border-color:currentColor}
+.steps li:before{background:#fff6d9;color:#493c13}
+.result,.codehint{background:#e1f8ff;color:var(--ink);font:inherit}
+.badge{background:#fff4b2;color:#584509;border:none}
+#move,#edit{scroll-margin-top:18px;border-top:6px solid #75d8fa}
+#edit{border-color:#ffda52}
+thead th{background:#d6f4ff}#edit thead th{background:#fff2a5}
+tbody th{white-space:nowrap;background:white}
+kbd{display:inline-block;padding:1px 7px;background:#f6fbff;border:1px solid #bed5df;border-bottom-width:3px;border-radius:6px;font:bold 14px/1.6 monospace}
+td b{white-space:nowrap;color:#10658a}
+.note,.footer{font-size:14px}.card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:920px){.grid,.two{grid-template-columns:1fr}.photo img{max-height:295px}.photo{min-height:auto}}
+@media(max-width:520px){.wrap{padding:18px 12px}.card,.hero{padding:18px}td,th{padding:10px 4px}kbd{padding:1px 4px}h2{font-size:19px}.meta{grid-template-columns:78px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="portfolio-back" href="index.html#tenkey">制作と工夫に戻る</a>
+  <section class="hero">
+    <div class="kicker">Mac × Bluetooth Ten Key × Karabiner-Elements　/　Default profile</div>
+    <h1>Mac用テンキーを<br>ショートカットデバイス化した記録</h1>
+    <p>数字入力用に買ったテンキーへ「移動レイヤー」と「作業レイヤー」を追加。通常のテンキー機能を残しつつ、Kindle・表計算・コピペ・スクリーンショットまで1台にまとめた。</p>
+    <nav><a href="#move">0で移動</a><a href="#edit">Enterで編集</a></nav>
+  </section>
+
+  <section class="grid">
+    <div class="card photo">
+      <img src="images/karabiner-tenkey.png" alt="ELECOM TK-TBPM01SV テンキー">
+    </div>
+    <div class="card">
+      <span class="badge">使用製品</span><span class="badge">Bluetooth</span><span class="badge">Mac対応</span>
+      <div class="product">ELECOM<br>テンキー Bluetooth パンタグラフ<br>TK-TBPM01SV（シルバー）</div>
+      <div class="meta">
+        <div>使用環境</div><div>MacBook Air / macOS</div>
+        <div>設定アプリ</div><div>Karabiner-Elements</div>
+        <div>確認ツール</div><div>Karabiner-EventViewer</div>
+        <div>狙い</div><div>テンキーの数字入力を残したまま、ショートカット機能を追加</div>
+      </div>
+      <div class="result">
+        <strong>結果：</strong> 0キーとEnterキーを「押している間だけ別機能になるレイヤーキー」に設定できた。専用ショートカットデバイスを増やさず、テンキー1台でかなりの操作を集約できた。
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:22px">
+    <h2>使いながら見直したこと</h2>
+    <p>数字を入力する合間に、セルを移動したり、値だけを貼り付けたり。よく使う操作を片手で済ませたくて、テンキーに2つの役割を足しました。</p>
+    <p>以前は「元に戻す」をEnter＋0に割り当てていました。今はEnter＋/に移し、隣のEnter＋*でやり直せるようにしました。全選択、タブを閉じる、閉じたタブを開き直す操作は、中央の4・5・6にまとめています。</p>
+  </section>
+  <section class="two">
+    <div class="card" id="move">
+      <h2>① 0を押しながら：移動レイヤー</h2>
+      <p>0を単独で押したときは普通に「0」。0を押している間だけ数字キーを移動系キーとして使う。</p>
+      <table>
+        <thead><tr><th>操作</th><th>動作</th></tr></thead>
+        <tbody>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>7</kbd></th><td>Home</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>8</kbd></th><td>↑</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>9</kbd></th><td>Page Up</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>4</kbd></th><td>←</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>6</kbd></th><td>→</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>1</kbd></th><td>End</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>2</kbd></th><td>↓</td></tr>
+<tr><th scope="row"><kbd>0</kbd>＋<kbd>3</kbd></th><td>Page Down</td></tr>
+<tr><th scope="row"><kbd>0</kbd> 単独</th><td>通常の0</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Kindleのページ移動や表計算のセル移動などに便利。</div>
+    </div>
+
+    <div class="card" id="edit">
+      <h2>② Enterを押しながら：作業レイヤー</h2>
+      <p>Enter単独は通常のEnter。押している間だけ、よく使う作業ショートカットを呼び出す。</p>
+      <table>
+        <thead><tr><th>操作</th><th>割り当て</th></tr></thead>
+        <tbody>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>7</kbd></th><td>コピー <b>⌘C</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>8</kbd></th><td>値で貼り付け <b>⌘⇧V</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>9</kbd></th><td>通常貼り付け <b>⌘V</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>4</kbd></th><td>全選択 <b>⌘A</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>5</kbd></th><td>タブ／ウィンドウを閉じる <b>⌘W</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>6</kbd></th><td>閉じたタブを開き直す <b>⌘⇧T</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>1</kbd></th><td>スペース</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>2</kbd></th><td>F2</td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>3</kbd></th><td>最上部へ移動 <b>⌘↑</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>.</kbd></th><td>最下部へ移動 <b>⌘↓</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>,</kbd></th><td>範囲スクショ <b>⌘⇧4</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>/</kbd></th><td>元に戻す <b>⌘Z</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd>＋<kbd>*</kbd></th><td>やり直し <b>⌘Y</b></td></tr>
+<tr><th scope="row"><kbd>Enter</kbd> 単独</th><td>通常のEnter</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Deleteはそのまま。ショートカットの挙動はアプリ側の仕様によって異なる場合がある。</div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>設定の流れ</h2>
+      <ol class="steps">
+        <li>Karabiner-Elementsをインストール。</li>
+        <li>Background Services / Accessibility / Capture Input Events / Driver Extension を許可。</li>
+        <li>Keyboard Type はJIS（Japanese）を選択。</li>
+        <li>Complex Modificationsで独自ルールを作成。</li>
+        <li>0キーを変数スイッチにして「移動レイヤー」を作成。</li>
+        <li>Enterキーを別の変数スイッチにして「作業レイヤー」を追加。</li>
+        <li>反応しないキーがあればKarabiner-EventViewerで実際のkey_codeを確認。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>今回わかったこと</h2>
+      <h3>テンキーは“数字専用”じゃない</h3>
+      <p>Karabiner-Elementsを使えば、1つの物理キーに「単押し」と「押しながら別操作」を共存させられる。0やEnterをレイヤーキーにすることで、元の入力機能をほぼ犠牲にせず拡張できた。</p>
+      <h3>Bluetoothボタンは別物</h3>
+      <p>本体上部のBluetooth / ペアリング用ボタンは通常のキー入力ではないため、Karabinerのモード切替キーとして使う用途には向かない。</p>
+      <h3>EventViewerは“キー名を調べる検査機”</h3>
+      <p>Karabiner-Elements本体が設定用、Karabiner-EventViewerは押したキーが何として認識されているかを確認するためのツール。</p>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:22px">
+    <h2>最終形</h2>
+    <div class="codehint">通常時：ふつうのテンキー<br>0を押している間：移動・ページ操作レイヤー<br>Enterを押している間：コピー・貼り付け・スクショ・表計算操作レイヤー</div>
+    <p style="margin-bottom:0">Mac対応テンキーの選択肢が少なくても、接続が安定する機種を選び、機能はKarabiner側で足すことで、かなり自由度の高いショートカットデバイスとして使える。</p>
+  </section>
+
+  <div class="footer">作成日：2026-09-08　｜　更新日：2026-12-17　｜　使用製品：ELECOM TK-TBPM01SV</div>
+</div>
+</body>
+</html>
