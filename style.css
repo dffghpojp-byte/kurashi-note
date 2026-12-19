@@ -163,3 +163,15 @@ dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:14px}
 
 .stole-variants summary { cursor: pointer; display: list-item; width: fit-content; }
 .stole-variants[open] summary { margin-bottom: 12px; }
+
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 60px;
+  background: #fffefa;
+  box-shadow: 0 1px #d2dee4;
+}
+body > header .logo { margin-left: 0; }
+body > header .logo img { width: 46px; }
+html { scroll-padding-top: 72px; }
